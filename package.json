@@ -1,0 +1,22 @@
+{
+  "name": "student-registration-express",
+  "version": "1.0.0",
+  "description": "Simple Student Registration Form using HTML/CSS/JS + Node.js/Express (file-based storage).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "student",
+    "registration",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

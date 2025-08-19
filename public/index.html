@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Student Registration Form</h1>
+    <form id="regForm">
+      <div class="row">
+        <label for="name">Full Name <span>*</span></label>
+        <input id="name" name="name" type="text" placeholder="e.g., Priya Sharma" required />
+      </div>
+      <div class="row">
+        <label for="email">Email <span>*</span></label>
+        <input id="email" name="email" type="email" placeholder="e.g., priya@example.com" required />
+      </div>
+      <div class="row">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" pattern="\\d{10}" maxlength="10" placeholder="10-digit number" />
+      </div>
+      <div class="row">
+        <label for="dob">Date of Birth</label>
+        <input id="dob" name="dob" type="date" />
+      </div>
+      <div class="row">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender">
+          <option value="">Select</option>
+          <option>Female</option>
+          <option>Male</option>
+          <option>Other</option>
+          <option>Prefer not to say</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="course">Course</label>
+        <input id="course" name="course" type="text" placeholder="e.g., B.Tech CSE" />
+      </div>
+      <div class="row">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="3" placeholder="Street, City, State"></textarea>
+      </div>
+
+      <div id="msg" class="msg" role="alert" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="submit">Register</button>
+        <a class="btn" href="list.html">View Registered Students</a>
+      </div>
+    </form>
+    <p class="note">Fields with <span>*</span> are required.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
