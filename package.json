@@ -1,8 +1,9 @@
 {
   "name": "student-registration-express",
   "version": "1.0.0",
-  "description": "Simple Student Registration Form using HTML/CSS/JS + Node.js/Express (file-based storage).",
+  "description": "Simple Student Registration Form using HTML/CSS/JS + Node.js/Express + MongoDB.",
   "main": "server.js",
+  "type": "module",
   "scripts": {
     "start": "node server.js"
   },
@@ -17,6 +18,9 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "express": "^4.19.2"
+    "express": "^4.19.2",
+    "mongoose": "^8.5.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0"
   }
 }
