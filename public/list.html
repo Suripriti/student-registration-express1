@@ -1,8 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Registered Students</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -10,81 +10,64 @@
   <div class="container">
     <h1>Registered Students</h1>
 
-    <div class="row">
-      <input id="search" type="text" placeholder="Search by name or email..." />
-    </div>
+    <input id="search" type="text" placeholder="Search by name or email..." />
 
-    <div class="table-wrap">
-      <table id="studentsTable">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Course</th>
-            <th>Registered At</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
+    <table id="studentsTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Course</th>
+          <th>Registered On</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
 
-    <div class="actions">
-      <a class="btn" href="index.html">Back to Registration</a>
-    </div>
+    <a class="btn" href="index.html">Back</a>
   </div>
 
-  <script>
-    async function loadStudents() {
-      const res = await fetch("/api/students");
-      const data = await res.json();
-      return Array.isArray(data) ? data : [];
-    }
+<script>
+  async function loadStudents() {
+    const res = await fetch("http://localhost:5000/api/students");
+    const data = await res.json();
+    return data;
+  }
 
-    function renderRows(students) {
-      const tbody = document.querySelector("#studentsTable tbody");
-      tbody.innerHTML = "";
-      for (const s of students) {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${s.name || ""}</td>
-          <td>${s.email || ""}</td>
-          <td>${s.phone || ""}</td>
-          <td>${s.course || ""}</td>
-          <td>${new Date(s.createdAt).toLocaleString()}</td>
-          <td><button data-id="${s.id}" class="danger">Delete</button></td>
-        `;
-        tbody.appendChild(tr);
-      }
-    }
-
-    async function refresh() {
-      const all = await loadStudents();
-      const q = document.getElementById("search").value.trim().toLowerCase();
-      const filtered = !q ? all : all.filter(s =>
-        (s.name || "").toLowerCase().includes(q) ||
-        (s.email || "").toLowerCase().includes(q)
-      );
-      renderRows(filtered);
-    }
-
-    document.addEventListener("click", async (e) => {
-      const btn = e.target.closest("button.danger");
-      if (!btn) return;
-      const id = btn.getAttribute("data-id");
-      if (!id) return;
-      if (!confirm("Delete this student?")) return;
-      const res = await fetch("/api/students/" + id, { method: "DELETE" });
-      if (res.ok) {
-        refresh();
-      } else {
-        alert("Failed to delete");
-      }
+  function renderRows(students) {
+    const tbody = document.querySelector("#studentsTable tbody");
+    tbody.innerHTML = "";
+    students.forEach(s => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${s.name}</td>
+        <td>${s.email}</td>
+        <td>${s.phone}</td>
+        <td>${s.course}</td>
+        <td>${new Date(s.createdAt).toLocaleString()}</td>
+        <td><button class="delete-btn" data-id="${s._id}">Delete</button></td>
+      `;
+      tbody.appendChild(tr);
     });
+  }
 
-    document.getElementById("search").addEventListener("input", refresh);
-    document.addEventListener("DOMContentLoaded", refresh);
-  </script>
+  async function refresh() {
+    const data = await loadStudents();
+    renderRows(data);
+  }
+
+  document.addEventListener("click", async (e) => {
+    if (e.target.classList.contains("delete-btn")) {
+      const id = e.target.dataset.id;
+      await fetch(`http://localhost:5000/api/students/${id}`, { method: "DELETE" });
+      refresh();
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", refresh);
+</script>
+
 </body>
 </html>

@@ -1,43 +1,25 @@
-const form = document.getElementById("regForm");
-const msg = document.getElementById("msg");
+const API_URL = "http://localhost:5000";
 
-form.addEventListener("submit", async (e) => {
+// Add Student
+document.getElementById("regForm").addEventListener("submit", async function (e) {
   e.preventDefault();
-  msg.className = "msg";
-  msg.textContent = "";
 
-  const formData = new FormData(form);
-  const body = Object.fromEntries(formData.entries());
+  const student = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    dob: document.getElementById("dob").value,
+    gender: document.getElementById("gender").value,
+    course: document.getElementById("course").value,
+    address: document.getElementById("address").value,
+  };
 
-  // front-end quick checks
-  if (!body.name || !body.email) {
-    msg.classList.add("error");
-    msg.textContent = "Name and Email are required.";
-    return;
-  }
-  if (body.phone && !/^\d{10}$/.test(body.phone)) {
-    msg.classList.add("error");
-    msg.textContent = "Phone must be 10 digits.";
-    return;
-  }
+  await fetch(`${API_URL}/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(student),
+  });
 
-  try {
-    const res = await fetch("/api/students", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body)
-    });
-
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.error || "Something went wrong.");
-    }
-
-    msg.classList.add("success");
-    msg.textContent = "✅ " + data.message;
-    form.reset();
-  } catch (err) {
-    msg.classList.add("error");
-    msg.textContent = "❌ " + err.message;
-  }
+  alert("✅ Student Registered Successfully!");
+  document.getElementById("regForm").reset();
 });
